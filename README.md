@@ -2,6 +2,16 @@
 
 An operations lead can open the latest reporting day, compare reliability across services, and inspect the service with the largest increase in error rate. Select a service or reporting day to update the cards, trend, watch panel, and table together.
 
+## Dashboard preview
+
+On October 30, the eight services handled 1,693,167 requests with a combined error rate of 0.76%. The service watch flags search for a closer look.
+
+![Daily overview showing fleet metrics, the error-rate trend, and all eight services ranked by error rate](docs/screenshots/daily-overview.jpg)
+
+Select **Inspect service** to see the same day for search alone. Its error rate reached 3.59%, up from 2.31% over the previous seven days, and its p95 latency reached 1,389 ms.
+
+![Search service detail showing its rising October error rate and the filtered latency and cost breakdown](docs/screenshots/search-detail.jpg)
+
 ## Run
 
 With Node.js 20 or newer installed, run `npm start` in this folder and open http://localhost:3000. No dependency installation, credentials, database, or external network access is required. Set PORT to change the port. Run `npm test` for the data-handling checks.
