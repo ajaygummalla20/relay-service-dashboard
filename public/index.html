@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Relay · Service overview</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">∿</span> Relay</div>
+        <span class="workspace">Operations workspace</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="heading">
+        <div>
+          <h1>Service overview</h1>
+          <p id="period">Loading usage data…</p>
+        </div>
+        <div class="filters">
+          <label>Service<select id="service" disabled></select>
+          </label>
+          <label>Reporting day<select id="date" disabled></select>
+          </label>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div id="report" hidden>
+        <section class="metrics" aria-label="Daily metrics">
+          <article>
+            <h2>Total requests</h2>
+            <strong id="requests"></strong>
+          </article>
+          <article>
+            <h2>Error rate</h2>
+            <strong id="rate"></strong>
+          </article>
+          <article>
+            <h2>Total cost</h2>
+            <strong id="cost"></strong>
+          </article>
+        </section>
+        <div class="panels">
+          <section class="trend">
+            <div class="chart-head">
+              <div>
+                <h2>Error rate trend</h2>
+                <p id="chart-label"></p>
+              </div>
+              <span class="legend">Daily error rate</span>
+            </div>
+            <canvas id="chart" role="img" aria-label="Daily error rate"></canvas>
+            <details>
+              <summary>View trend data</summary>
+              <div class="history">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Error rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+          <aside>
+            <span class="signal" aria-hidden="true">↗</span>
+            <h2>Service watch</h2>
+            <h3 id="insight-title"></h3>
+            <p id="insight"></p>
+            <button id="inspect" hidden>Inspect service →</button>
+          </aside>
+        </div>
+        <section class="breakdown">
+          <h2>Service breakdown</h2>
+          <p>Highest error rate first</p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Region</th>
+                  <th>Requests</th>
+                  <th>Errors</th>
+                  <th>Error rate</th>
+                  <th>p95 latency</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="empty" hidden>No records for this service on the selected day.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
